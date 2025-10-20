@@ -1,9 +1,11 @@
 #include<stdio.h> 
 
+//Function to calculate average
 float average(int sum){
     return sum/3.0;
 }
 
+//Function to calculate grade based on average
 void Grade_calculation(float avg, char name[]){
     if(avg>=80)
         printf("%s Grade A avg=%.2f\n",name,avg);
@@ -21,6 +23,7 @@ int main(){
     int student,subject,sum;
     float avg; 
 
+    //Calculate average and grade for each student
     for(student=0;student<3;student++){
         sum=0;
         for(subject=0;subject<3;subject++){
@@ -30,7 +33,8 @@ int main(){
             Grade_calculation(avg,names[student]);
     }
         int max=0,pos=0;
-        
+    
+        //Find the maximum scorer
         for(student=0;student<3;student++){
             sum=0;
              for(subject=0;subject<3;subject++){
