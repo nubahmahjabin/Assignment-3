@@ -1,39 +1,40 @@
 #include<stdio.h> 
 
 int main(){
-    int a[3][3]={{50,60,70},{80,90,100},{30,40,50}};
-    char n[3][10]={"Ali","Bob","Cat"};
-    int i,j,s;
+    int marks[3][3]={{50,60,70},{80,90,100},{30,40,50}};
+    char names[3][10]={"Ali","Bob","Cat"};
+    int student,subject,sum;
     float avg; 
 
-    for(i=0;i<3;i++){
-        s=0;
-        for(j=0;j<3;j++){
-            s+=a[i][j];
+    for(student=0;student<3;student++){
+        sum=0;
+        for(subject=0;subject<3;subject++){
+            sum+=marks[student][subject];
         }
         
-        avg=s/3.0;
+        avg=sum/3.0;
         
         if(avg>=80)
-            printf("%s Grade A avg=%.2f\n",n[i],avg);
+            printf("%s Grade A avg=%.2f\n",names[student],avg);
         else if(avg>=60)
-            printf("%s Grade B avg=%.2f\n",n[i],avg);
+            printf("%s Grade B avg=%.2f\n",names[student],avg);
         else if(avg>=40)
-            printf("%s Grade C avg=%.2f\n",n[i],avg);
+            printf("%s Grade C avg=%.2f\n",names[student],avg);
         else 
-            printf("%s Fail avg=%.2f\n",n[i],avg);
+            printf("%s Fail avg=%.2f\n",names[student],avg);
         }
         
         int max=0,pos=0;
         
-        for(i=0;i<3;i++){
-            s=0;for(j=0;j<3;j++){
-                s+=a[i][j];
+        for(student=0;student<3;student++){
+            sum=0;
+             for(subject=0;subject<3;subject++){
+                sum+=names[student][subject];
             }
-            if(s>max){
-                max=s;pos=i;
+            if(sum>max){
+                max=sum;pos=student;
             }
         }
-        printf("Topper: %s with total %d\n",n[pos],max);
+        printf("Topper: %s with total %d\n",names[pos],max);
  return 0;
 } 
